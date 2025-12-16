@@ -1,0 +1,16 @@
+openai>=1.0.0
+numpy
+qdrant-client
+tqdm
+PyMuPDF
+python-docx
+PyPDF2
+beautifulsoup4
+pandas
+pytesseract
+Pillow
+python-dotenv
+langchain
+langchain-openai
+langchain-qdrant
+boto3
