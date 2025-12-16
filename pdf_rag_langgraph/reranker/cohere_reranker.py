@@ -1,5 +1,5 @@
 import cohere
-from config.settings import COHERE_API_KEY, COHERE_RERANK_MODEL
+# from config.settings import COHERE_API_KEY, COHERE_RERANK_MODEL
 
 
 def get_reranker():

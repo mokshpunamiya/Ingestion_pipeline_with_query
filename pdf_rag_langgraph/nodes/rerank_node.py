@@ -9,18 +9,14 @@ import boto3
 #from cohere.responses import CohereResponse  # Optional if you later use Cohere API directly
 from typing import List
 from langchain.schema import Document
-
-# Load AWS credentials from environment or your settings
-COHERE_AWS_ACCESS_KEY = os.getenv("COHERE_AWS_ACCESS_KEY")
-COHERE_AWS_SECRET_KEY = os.getenv("COHERE_AWS_SECRET_KEY")
-COHERE_BEDROCK_REGION = os.getenv("COHERE_BEDROCK_REGION", "us-east-1")  # default
+from src.config.settings import settings
 
 # Initialize Bedrock client
 bedrock_client = boto3.client(
     service_name="bedrock",
-    region_name=COHERE_BEDROCK_REGION,
-    aws_access_key_id=COHERE_AWS_ACCESS_KEY,
-    aws_secret_access_key=COHERE_AWS_SECRET_KEY
+    region_name=settings.bedrock.region_name,
+    aws_access_key_id=settings.bedrock.aws_access_key_id,
+    aws_secret_access_key=settings.bedrock.aws_secret_access_key
 )
 
 def rerank_node(query: str, docs: List[Document], model: str = "cohere-rerank") -> List[Document]:

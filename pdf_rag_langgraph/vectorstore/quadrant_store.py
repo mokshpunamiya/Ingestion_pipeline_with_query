@@ -1,25 +1,23 @@
 from qdrant_client import QdrantClient
 from qdrant_client.models import VectorParams
 from langchain_qdrant import QdrantVectorStore
-from config.settings import (
-    QDRANT_URL, QDRANT_API_KEY, QDRANT_COLLECTION, EMBEDDING_DIM
-)
+from src.config.settings import settings
 from embeddings.azure_embeddings import get_embeddings
 
 def get_qdrant_client():
     client = QdrantClient(
-        url=QDRANT_URL,
-        api_key=QDRANT_API_KEY,
+        url=settings.qdrant.url,
+        api_key=settings.qdrant.api_key,
     )
 
     # Auto-create collection if it doesn't exist
     try:
-        client.get_collection(QDRANT_COLLECTION)
+        client.get_collection(settings.qdrant.collection_name)
     except Exception:
         client.recreate_collection(
-            collection_name=QDRANT_COLLECTION,
+            collection_name=settings.qdrant.collection_name,
             vectors_config=VectorParams(
-                size=EMBEDDING_DIM,  # <-- use embedding dim from settings
+                size=settings.qdrant.embedding_dim,
                 distance="Cosine"
             )
         )
@@ -31,6 +29,6 @@ def get_vectorstore():
     client = get_qdrant_client()
     return QdrantVectorStore(
         client=client,
-        collection_name=QDRANT_COLLECTION,
+        collection_name=settings.qdrant.collection_name,
         embedding=embeddings,
     )
